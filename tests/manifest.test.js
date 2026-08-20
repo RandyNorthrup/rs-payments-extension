@@ -7,6 +7,12 @@ const path = require("node:path");
 
 const root = path.join(__dirname, "..");
 const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
+const packageMetadata = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
+
+test("manifest and package versions match", () => {
+  assert.match(manifest.version, /^\d+\.\d+\.\d+$/u);
+  assert.equal(manifest.version, packageMetadata.version);
+});
 
 test("manifest uses MV3 and minimal permission budget", () => {
   assert.equal(manifest.manifest_version, 3);

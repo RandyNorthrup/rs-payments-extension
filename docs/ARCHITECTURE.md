@@ -88,6 +88,8 @@ Host access is limited to RepairShopr tenant subdomains, Alternative Payments ap
 
 Runtime is buildless JavaScript with no dependencies. Shared code uses a small dual-environment wrapper so Node tests can import pure validation functions while Chrome content scripts receive the same API in their isolated worlds.
 
+CI runs tests, builds the extension ZIP, and verifies its version, SHA-256 checksum, required entries, and archive paths. Pushing a matching annotated `vMAJOR.MINOR.PATCH` tag runs the same gates before GitHub creates a release with generated notes, ZIP, and checksum assets. Official GitHub actions are pinned to reviewed commit SHAs.
+
 ## Known limitation
 
 Alternative Payments contract was observed live. QuickBooks DOM contract was not available to project owner; adapter is deliberately conservative and must be refined from authorized tester evidence before verified release claims.

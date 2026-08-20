@@ -832,7 +832,7 @@ Exit:
 
 ### M7 — Hardening and GitHub release
 
-Status: automated security, syntax, manifest, routing, fixture, and accessibility-contract tests pass. Release archive, SHA-256 tooling, and live Alternative Payments smoke test pass. Deeper accessibility and QuickBooks live review remain pending.
+Status: automated security, syntax, manifest, routing, fixture, and accessibility-contract tests pass. Release archive, independent verification, tag-triggered GitHub publication, and live Alternative Payments smoke test are implemented. Deeper accessibility and QuickBooks live review remain pending.
 
 Tasks:
 
@@ -882,7 +882,7 @@ RepairShopr M1, extension implementation, Alternative Payments adapter coding, a
 1. Complete deeper RepairShopr modal accessibility checks.
 2. Exercise keyboard, zoom, forced-colors, reduced-motion, and NVDA checks.
 3. Give authorized QuickBooks tester the sanitized checklist and revise adapter from evidence.
-4. Tag v0.1.0 and attach the verified release archive when the owner wants a formal GitHub release.
+4. For later releases, update manifest/package/changelog versions together before pushing the immutable annotated version tag.
 
 ## 16. Research sources
 

@@ -74,6 +74,24 @@ Create release archive:
 
 The script creates a versioned ZIP and SHA-256 checksum in `dist/`. Generated release files are ignored by Git.
 
+Verify a release archive:
+
+```powershell
+.\scripts\verify-release.ps1 -Version 0.1.0
+```
+
+## Releases
+
+Maintainers publish a release by pushing an annotated `vMAJOR.MINOR.PATCH` tag whose version exactly matches both `manifest.json` and `package.json`. The GitHub Release workflow then:
+
+1. installs locked development dependencies;
+2. runs the complete test suite;
+3. builds the versioned extension ZIP;
+4. independently verifies its SHA-256 checksum, version, required files, and archive paths;
+5. creates a GitHub release with generated notes, ZIP, and checksum assets.
+
+Invalid tags, version mismatches, failed tests, invalid packages, or checksum failures stop publication.
+
 See [architecture](docs/ARCHITECTURE.md), [privacy](PRIVACY.md), [security policy](SECURITY.md), and [QuickBooks tester checklist](docs/QUICKBOOKS_TEST_CHECKLIST.md).
 
 ## License

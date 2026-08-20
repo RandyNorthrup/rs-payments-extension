@@ -13,6 +13,7 @@ All notable changes will be documented here.
 - Best-effort QuickBooks Online invoice search adapter.
 - Synthetic tests, security checks, documentation, and release tooling.
 - Shareable release archive with installation instructions and SHA-256 checksum.
+- Tag-triggered GitHub Release workflow with pinned actions, version gates, tests, package verification, generated notes, and ZIP/checksum assets.
 
 ### Changed
 
