@@ -1,0 +1,75 @@
+{
+  "manifest_version": 3,
+  "name": "RS Payments",
+  "description": "Routes RepairShopr invoice payments to QuickBooks or Alternative Payments search without processing payments.",
+  "version": "0.1.0",
+  "minimum_chrome_version": "102",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://*.repairshopr.com/*",
+    "https://app.alternativepayments.io/*",
+    "https://qbo.intuit.com/*"
+  ],
+  "background": {
+    "service_worker": "source/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.repairshopr.com/invoices/*"
+      ],
+      "js": [
+        "source/shared/core.js",
+        "source/repairshopr/content.js"
+      ],
+      "css": [
+        "source/repairshopr/content.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://app.alternativepayments.io/dashboard/invoices*"
+      ],
+      "js": [
+        "source/targets/alternative-payments-main.js"
+      ],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://app.alternativepayments.io/dashboard/invoices*"
+      ],
+      "js": [
+        "source/shared/core.js",
+        "source/targets/common.js",
+        "source/targets/alternative-payments.js"
+      ],
+      "css": [
+        "source/targets/notice.css"
+      ],
+      "run_at": "document_idle",
+      "world": "ISOLATED"
+    },
+    {
+      "matches": [
+        "https://qbo.intuit.com/*"
+      ],
+      "js": [
+        "source/shared/core.js",
+        "source/targets/common.js",
+        "source/targets/quickbooks.js"
+      ],
+      "css": [
+        "source/targets/notice.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'"
+  }
+}

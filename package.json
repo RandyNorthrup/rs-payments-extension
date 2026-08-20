@@ -1,0 +1,14 @@
+{
+  "name": "rs-payments-extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Secure read-only payment destination routing for RepairShopr invoices.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --test"
+  }
+}
