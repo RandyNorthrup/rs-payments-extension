@@ -1,5 +1,10 @@
 # RS Payments
 
+[![CI](https://github.com/RandyNorthrup/rs-payments-extension/actions/workflows/ci.yml/badge.svg)](https://github.com/RandyNorthrup/rs-payments-extension/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/RandyNorthrup/rs-payments-extension?display_name=tag&sort=semver)](https://github.com/RandyNorthrup/rs-payments-extension/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/RandyNorthrup/rs-payments-extension)](LICENSE)
+[![Chrome Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white)](manifest.json)
+
 RS Payments is a Chrome Manifest V3 extension for one narrow RepairShopr workflow:
 
 1. Open a RepairShopr invoice.
@@ -15,13 +20,14 @@ The extension does not process, submit, record, reconcile, edit, or refund payme
 - Alternative Payments search: implemented against the verified invoice-list search contract. It enters the invoice number, commits the search with Enter, stops on the filtered results, and never clicks an invoice or payment action.
 - QuickBooks Online search: best-effort implementation based on official Intuit search behavior. Live validation by an authorized QuickBooks user remains required before claiming verified support.
 
-## Install shared package
+## Install a release
 
-1. Download `rs-payments-0.1.0.zip` and its optional `.sha256` checksum file.
-2. Verify the checksum if desired, then extract the ZIP to a permanent folder.
-3. Open `chrome://extensions` in Chrome.
-4. Enable **Developer mode**.
-5. Select **Load unpacked** and choose the extracted folder containing `manifest.json`.
+1. Open the [GitHub Releases page](https://github.com/RandyNorthrup/rs-payments-extension/releases) and select the release you want.
+2. Download `rs-payments-<version>.zip` and its optional `.sha256` checksum file.
+3. Verify the checksum if desired, then extract the ZIP to a permanent folder.
+4. Open `chrome://extensions` in Chrome.
+5. Enable **Developer mode**.
+6. Select **Load unpacked** and choose the extracted folder containing `manifest.json`.
 
 Chrome does not keep an unpacked extension loaded from the ZIP itself. Keep the extracted folder in place after installation.
 
@@ -93,6 +99,10 @@ Maintainers publish a release by pushing an annotated `vMAJOR.MINOR.PATCH` tag w
 Invalid tags, version mismatches, failed tests, invalid packages, or checksum failures stop publication.
 
 See [architecture](docs/ARCHITECTURE.md), [privacy](PRIVACY.md), [security policy](SECURITY.md), and [QuickBooks tester checklist](docs/QUICKBOOKS_TEST_CHECKLIST.md).
+
+## Author
+
+Randy Northrup — [@RandyNorthrup](https://github.com/RandyNorthrup)
 
 ## License
 
