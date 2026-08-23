@@ -107,3 +107,9 @@ Randy Northrup — [@RandyNorthrup](https://github.com/RandyNorthrup)
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Support this project
+
+If this project saves you time, you can
+[buy me a coffee](https://www.paypal.com/donate/?hosted_button_id=Q9VC7B42R7K82)
+via PayPal. Thank you!
